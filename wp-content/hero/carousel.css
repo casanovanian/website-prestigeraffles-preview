@@ -1,0 +1,172 @@
+/* The original skyline stays underneath the other slides as a no-script fallback. */
+.scroll-story {
+  isolation: isolate;
+}
+.scroll-story > .e-con-inner {
+  position: relative;
+  z-index: 1;
+}
+.scroll-story .pr-scenes,
+.pr-scenes > div,
+.pr-scenes :is(img, video, picture) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.pr-scenes {
+  overflow: hidden;
+}
+.pr-scenes > div {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.pr-scenes > div.is-outgoing {
+  opacity: 1;
+  transition: none;
+}
+.pr-scenes > .is-current {
+  opacity: 1;
+  z-index: 1;
+}
+.pr-scenes :is(img, video) {
+  object-fit: cover;
+  object-position: var(--focus);
+}
+.pr-scenes > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(1, 23, 45, 0.78),
+    rgba(4, 25, 47, 0.38) 21%,
+    rgba(2, 22, 42, 0.58) 44%,
+    rgba(3, 24, 45, 0.65) 73%,
+    rgba(2, 29, 52, 0.51)
+  );
+}
+.pr-scenes .pr-tea {
+  --focus: 50% 20%;
+}
+.pr-scenes .pr-talk {
+  --focus: 50% 95%;
+}
+.pr-scenes .pr-awards {
+  --focus: 50% 32%;
+}
+.scroll-story .pr-controls {
+  position: absolute;
+  z-index: 2;
+  bottom: max(20px, 4vh);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  color: white;
+}
+.scroll-story .pr-controls[hidden] {
+  display: none;
+}
+.pr-controls button {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: none;
+  width: 46px;
+  height: 44px;
+  padding: 0;
+  border-radius: 2px;
+  color: white;
+  background: none;
+  line-height: 1;
+  transition: none;
+}
+.pr-controls button:is(:hover, :focus, :active) {
+  background: none;
+  color: white;
+}
+.pr-controls button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -2px;
+}
+.pr-controls button[data-scene]::before {
+  content: "";
+  width: 38px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 2px;
+  box-shadow: 0 1px 6px #04182c80;
+  transition: background 0.25s;
+}
+.pr-controls button[data-scene]:hover::before {
+  background: white;
+}
+.pr-controls button[data-scene][aria-current]::before {
+  background: #edcb90;
+}
+.pr-controls svg {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #ffffffad;
+  fill: currentColor;
+  background: #04182c45;
+}
+.pr-controls .pr-toggle:hover svg {
+  background: #063053;
+}
+.pr-toggle[data-paused] .pr-pause,
+.pr-toggle:not([data-paused]) .pr-play {
+  display: none;
+}
+@media (max-width: 767px) {
+  .pr-scenes .pr-tea {
+    --focus: 36% 50%;
+  }
+  .pr-scenes .pr-talk {
+    --focus: 45% 50%;
+    background: #062340;
+  }
+  .pr-scenes .pr-talk video {
+    height: 77%;
+    mask-image: linear-gradient(black 68%, transparent);
+  }
+  .pr-scenes .pr-awards {
+    --focus: 17% 50%;
+  }
+  .scroll-story .pr-controls {
+    left: auto;
+    right: 4vw;
+    bottom: 9px;
+    transform: none;
+  }
+  .pr-controls button {
+    width: 41px;
+  }
+  .pr-controls button[data-scene]::before {
+    width: 32px;
+  }
+}
+@media (max-width: 767px) and (max-height: 735px) {
+  .elementor-1717 .scroll-story.elementor-element-aeeea60 {
+    --min-height: max(100vh, 716px);
+  }
+}
+@media (max-width: 355px) {
+  .elementor-1717 .scroll-story.elementor-element-aeeea60 {
+    --min-height: max(100vh, 830px);
+  }
+}
+@media (min-width: 768px) and (max-height: 710px) {
+  .elementor-1717 .scroll-story.elementor-element-aeeea60 {
+    --min-height: 710px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-scenes > div,
+  .pr-controls button[data-scene]::before {
+    transition: none;
+  }
+}
