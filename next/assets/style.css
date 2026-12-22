@@ -290,7 +290,6 @@ header {
 .mast,
 .brand,
 nav,
-.gallery,
 .honours > .wrap,
 .prize,
 .bottom {
@@ -420,24 +419,6 @@ nav a[aria-current]:after {
   gap: 14px;
   margin-top: 34px;
 }
-.gallery {
-  position: absolute;
-  bottom: 42px;
-  right: 0;
-  gap: 12px;
-  font: 500 12px Inter;
-  color: #d4dbe1;
-  font-variant-numeric: tabular-nums;
-}
-.gallery i {
-  width: 52px;
-  height: 1px;
-  background: #dcbb83;
-}
-.count {
-  color: #fff;
-  font-size: 15px;
-}
 .circle {
   border: 1px solid #ffffff95;
   width: 44px;
@@ -449,20 +430,6 @@ nav a[aria-current]:after {
     background 0.24s,
     color 0.24s;
   color: white;
-}
-.prev {
-  transform: rotate(180deg);
-}
-.playback {
-  margin-left: 14px;
-}
-.playback svg {
-  width: 17px;
-  height: 17px;
-}
-.playback:not(.paused) .play,
-.playback.paused .pause {
-  display: none;
 }
 .circle:hover {
   background: var(--gold);
@@ -1201,21 +1168,6 @@ progress {
     justify-content: space-between;
     font-size: 14px;
   }
-  .gallery {
-    bottom: auto;
-    top: clamp(156px, 41vw, 237px);
-    gap: 6px;
-    font-size: 0;
-  }
-  .gallery i,
-  .count {
-    display: none;
-  }
-  .gallery .circle {
-    height: 40px;
-    width: 40px;
-    background: #061425a8;
-  }
   .hero .waves {
     width: 95%;
     left: 25%;
@@ -1434,19 +1386,8 @@ input::placeholder {
   min-height: 470px;
 }
 @media (max-width: 740px) {
-  .gallery {
-    top: 14px;
-    left: 0;
-    right: auto;
-  }
   .heroImages img:not(:first-child) {
     object-position: center 50%;
-  }
-}
-@media (max-width: 740px) {
-  .gallery .circle:hover {
-    color: var(--navy);
-    background: var(--gold);
   }
 }
 img[width][height] {
@@ -1476,9 +1417,4 @@ details .actions {
 }
 .guide h2 + .list {
   margin-top: 26px;
-}
-@media (max-width: 740px) {
-  .gallery .playback {
-    margin-left: 0;
-  }
 }

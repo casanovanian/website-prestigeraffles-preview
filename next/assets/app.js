@@ -32,77 +32,20 @@ function showTopic() {
 }
 window.addEventListener("hashchange", showTopic);
 showTopic();
-if (one(".gallery")) {
-  const photos = [...document.querySelectorAll(".heroImages img")];
-  const hero = one(".hero");
-  const playback = one(".playback");
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  let index = 0,
-    timer,
-    inView = false,
-    paused = motion.matches;
-  function schedule() {
-    clearTimeout(timer);
-    if (paused || !inView || document.hidden) return;
-    timer = setTimeout(() => turn(1), 5000);
-  }
-  function setPaused(value) {
-    paused = value;
-    playback.setAttribute(
-      "aria-label",
-      paused ? "Play slideshow" : "Pause slideshow",
-    );
-    playback.classList.toggle("paused", paused);
-    one(".gallery .sr").setAttribute("aria-live", paused ? "polite" : "off");
-    schedule();
-  }
-  playback.hidden = false;
-  playback.onclick = () => setPaused(!paused);
-  hero.addEventListener("focusin", (event) => {
-    if (event.target.matches(":focus-visible")) setPaused(true);
-  });
-  motion.addEventListener("change", () => {
-    if (motion.matches) setPaused(true);
-  });
-  document.addEventListener("visibilitychange", schedule);
-  new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    schedule();
-  }).observe(hero);
-  setPaused(paused);
-  function turn(dir) {
-    index = (index + photos.length + dir) % photos.length;
+const photos = [...document.querySelectorAll(".heroImages img")];
+if (photos.length > 1) {
+  let index = 0;
+  function displayPhoto() {
     photos.forEach((photo, i) => {
       photo.classList.toggle("visible", index === i);
       photo.setAttribute("aria-hidden", String(index !== i));
     });
-    one(".count").textContent = "0" + (index + 1);
-    one(".gallery .sr").textContent = photos[index].alt;
-    schedule();
   }
-  turn(0);
-  one(".prev").onclick = () => turn(-1);
-  one(".next").onclick = () => turn(1);
-  let start;
-  one(".hero").addEventListener(
-    "touchstart",
-    (e) => {
-      start = e.touches.length === 1 ? e.touches[0] : null;
-    },
-    { passive: true },
-  );
-  one(".hero").addEventListener(
-    "touchend",
-    (e) => {
-      if (!start) return;
-      const dx = start.clientX - e.changedTouches[0].clientX,
-        dy = start.clientY - e.changedTouches[0].clientY;
-      if (Math.abs(dx) > 55 && Math.abs(dx) > 2 * Math.abs(dy))
-        turn(Math.sign(dx));
-      start = null;
-    },
-    { passive: true },
-  );
+  displayPhoto();
+  setInterval(() => {
+    index = (index + 1) % photos.length;
+    displayPhoto();
+  }, 5000);
 }
 const params = new URLSearchParams(location.search);
 if (
