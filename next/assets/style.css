@@ -1437,3 +1437,31 @@ input::placeholder {
     background: var(--gold);
   }
 }
+img[width][height] {
+  height: auto;
+}
+.heroImages img[width],
+.feature img[width],
+.leaders img[width] {
+  height: 100%;
+}
+@media (max-width: 1120px) {
+  .leaders img[width] {
+    height: auto;
+  }
+}
+.guide {
+  padding-top: 0;
+}
+.guide .inset {
+  border-color: var(--rule);
+}
+.guide .fine {
+  margin-top: 26px;
+}
+details .actions {
+  margin: 12px 0 0;
+}
+.guide h2 + .list {
+  margin-top: 26px;
+}
