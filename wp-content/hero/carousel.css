@@ -127,6 +127,22 @@
     rgba(2, 29, 52, 0.51)
   );
 }
+.pr-scenes .pr-applause {
+  --focus: 52% 79%;
+}
+.pr-scenes .pr-ruckathon {
+  --focus: 55% 36%;
+  background: #052440;
+}
+.pr-scenes .pr-ruckathon img {
+  height: min(74vh, calc(46vh + 15vw));
+  max-width: min(129vh, calc(80vh + 25vw));
+  margin-inline: auto;
+  mask-image:
+    linear-gradient(black 67%, transparent),
+    linear-gradient(90deg, transparent, black 15% 85%, transparent);
+  mask-composite: intersect;
+}
 .pr-scenes .pr-tea {
   --focus: 50% 20%;
 }
@@ -202,6 +218,18 @@
   display: none;
 }
 @media (max-width: 767px) {
+  .pr-scenes .pr-ruckathon img {
+    height: 59%;
+    max-width: 100%;
+    mask-image: linear-gradient(black 67%, transparent);
+  }
+  .pr-scenes .pr-applause {
+    background: #052440;
+  }
+  .pr-scenes .pr-applause img {
+    height: 73%;
+    mask-image: linear-gradient(black 61%, transparent);
+  }
   .pr-scenes .pr-tea {
     --focus: 36% 50%;
   }
@@ -225,8 +253,11 @@
   .pr-controls button {
     width: 41px;
   }
+  .pr-controls button[data-scene] {
+    width: clamp(24px, calc(16vw - 31px), 41px);
+  }
   .pr-controls button[data-scene]::before {
-    width: 32px;
+    width: 76%;
   }
 }
 @media (max-width: 767px) and (max-height: 735px) {

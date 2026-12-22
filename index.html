@@ -125,8 +125,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     background-color: #CDAF83;
 }
 </style>
-<link rel="stylesheet" href="/website-prestigeraffles-preview/wp-content/hero/carousel.css?v=2">
-<script defer src="/website-prestigeraffles-preview/wp-content/hero/carousel.js?v=2"></script>
+<link rel="stylesheet" href="/website-prestigeraffles-preview/wp-content/hero/carousel.css?v=3">
+<script defer src="/website-prestigeraffles-preview/wp-content/hero/carousel.js?v=3"></script>
 <script>
 document.addEventListener('submit', function(event) {
   const form=event.target;
@@ -234,6 +234,9 @@ document.addEventListener('submit', function(event) {
       <div class="pr-team is-current" data-duration="5000">
         <img src="/website-prestigeraffles-preview/wp-content/hero/team-kickoff.webp" alt="" fetchpriority="high">
       </div>
+      <div class="pr-applause" data-duration="4500">
+        <img src="/website-prestigeraffles-preview/wp-content/hero/applause.webp" alt="" fetchpriority="low">
+      </div>
       <div class="pr-tea" data-duration="4000">
         <picture>
           <source media="(max-width:767px)" srcset="/website-prestigeraffles-preview/wp-content/hero/tea-chapter-portrait.webp">
@@ -243,14 +246,19 @@ document.addEventListener('submit', function(event) {
       <div class="pr-talk" data-duration="2700">
         <video muted playsinline preload="metadata" src="/website-prestigeraffles-preview/wp-content/hero/conversation.mp4" poster="/website-prestigeraffles-preview/wp-content/hero/conversation.jpg"></video>
       </div>
+      <div class="pr-ruckathon" data-duration="4500">
+        <img src="/website-prestigeraffles-preview/wp-content/hero/ruckathon.webp" alt="" fetchpriority="low">
+      </div>
       <div class="pr-awards" data-duration="4800">
         <img src="/website-prestigeraffles-preview/wp-content/hero/awards-night.webp" alt="" fetchpriority="low">
       </div>
     </div>
     <div class="pr-controls" role="group" aria-label="Homepage background carousel" hidden>
       <button type="button" data-scene aria-label="Prestige Raffles team" aria-current="true"></button>
+      <button type="button" data-scene aria-label="Awards night applause"></button>
       <button type="button" data-scene aria-label="Tea Chapter seminar"></button>
       <button type="button" data-scene aria-label="Team conversation"></button>
+      <button type="button" data-scene aria-label="Ruckathon team selfie"></button>
       <button type="button" data-scene aria-label="Awards night"></button>
       <button type="button" class="pr-toggle" aria-label="Pause background carousel">
         <svg viewBox="0 0 32 32" aria-hidden="true">

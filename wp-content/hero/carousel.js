@@ -50,12 +50,12 @@
     scenes.forEach((scene, i) =>
       scene.classList.toggle("is-current", i === index),
     );
-    // Keep the introduction available without consuming scroll gestures.
+    // Give each paragraph two scenes of reading time.
+    const activeParagraph = Math.floor(
+      (index * paragraphs.length) / scenes.length,
+    );
     paragraphs.forEach((paragraph, i) => {
-      paragraph.classList.toggle(
-        "active",
-        i === Math.min(index, paragraphs.length - 1),
-      );
+      paragraph.classList.toggle("active", i === activeParagraph);
     });
     buttons.forEach((button, i) => {
       if (i === index) button.setAttribute("aria-current", "true");
