@@ -34,7 +34,42 @@ window.addEventListener("hashchange", showTopic);
 showTopic();
 if (one(".gallery")) {
   const photos = [...document.querySelectorAll(".heroImages img")];
-  let index = 0;
+  const hero = one(".hero");
+  const playback = one(".playback");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let index = 0,
+    timer,
+    inView = false,
+    paused = motion.matches;
+  function schedule() {
+    clearTimeout(timer);
+    if (paused || !inView || document.hidden) return;
+    timer = setTimeout(() => turn(1), 5000);
+  }
+  function setPaused(value) {
+    paused = value;
+    playback.setAttribute(
+      "aria-label",
+      paused ? "Play slideshow" : "Pause slideshow",
+    );
+    playback.classList.toggle("paused", paused);
+    one(".gallery .sr").setAttribute("aria-live", paused ? "polite" : "off");
+    schedule();
+  }
+  playback.hidden = false;
+  playback.onclick = () => setPaused(!paused);
+  hero.addEventListener("focusin", (event) => {
+    if (event.target.matches(":focus-visible")) setPaused(true);
+  });
+  motion.addEventListener("change", () => {
+    if (motion.matches) setPaused(true);
+  });
+  document.addEventListener("visibilitychange", schedule);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    schedule();
+  }).observe(hero);
+  setPaused(paused);
   function turn(dir) {
     index = (index + photos.length + dir) % photos.length;
     photos.forEach((photo, i) => {
@@ -43,6 +78,7 @@ if (one(".gallery")) {
     });
     one(".count").textContent = "0" + (index + 1);
     one(".gallery .sr").textContent = photos[index].alt;
+    schedule();
   }
   turn(0);
   one(".prev").onclick = () => turn(-1);

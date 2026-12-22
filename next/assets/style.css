@@ -452,7 +452,17 @@ nav a[aria-current]:after {
 }
 .prev {
   transform: rotate(180deg);
+}
+.playback {
   margin-left: 14px;
+}
+.playback svg {
+  width: 17px;
+  height: 17px;
+}
+.playback:not(.paused) .play,
+.playback.paused .pause {
+  display: none;
 }
 .circle:hover {
   background: var(--gold);
@@ -1426,6 +1436,8 @@ input::placeholder {
 @media (max-width: 740px) {
   .gallery {
     top: 14px;
+    left: 0;
+    right: auto;
   }
   .heroImages img:not(:first-child) {
     object-position: center 50%;
@@ -1464,4 +1476,9 @@ details .actions {
 }
 .guide h2 + .list {
   margin-top: 26px;
+}
+@media (max-width: 740px) {
+  .gallery .playback {
+    margin-left: 0;
+  }
 }
