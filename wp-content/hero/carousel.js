@@ -4,6 +4,7 @@
   const toggle = controls.querySelector(".pr-toggle");
   const buttons = [...controls.querySelectorAll("[data-scene]")];
   const scenes = [...hero.querySelectorAll(".pr-scenes > div")];
+  const paragraphs = [...hero.querySelectorAll(".hero-scroll-text")];
   const video = hero.querySelector(".pr-talk video");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   let index = 0;
@@ -39,7 +40,7 @@
     // Keep the outgoing photo opaque until the next shot covers it.
     clearTimeout(fadeTimer);
     scenes.forEach((scene) => scene.classList.remove("is-outgoing"));
-    if (!motion.matches && previous !== scenes[index] && index !== 0) {
+    if (!motion.matches && previous !== scenes[index]) {
       previous.classList.add("is-outgoing");
       fadeTimer = setTimeout(
         () => previous.classList.remove("is-outgoing"),
@@ -49,6 +50,13 @@
     scenes.forEach((scene, i) =>
       scene.classList.toggle("is-current", i === index),
     );
+    // Keep the introduction available without consuming scroll gestures.
+    paragraphs.forEach((paragraph, i) => {
+      paragraph.classList.toggle(
+        "active",
+        i === Math.min(index, paragraphs.length - 1),
+      );
+    });
     buttons.forEach((button, i) => {
       if (i === index) button.setAttribute("aria-current", "true");
       else button.removeAttribute("aria-current");
@@ -71,10 +79,41 @@
     buttons[index].focus({ preventScroll: true });
   });
 
+  // Finish a short first scroll at the next section. Leave native scrolling
+  // alone once the visitor has passed the banner or reverses direction.
+  const nextSection = hero.nextElementSibling;
+  let scrollTimer;
+  function finishScroll() {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      scrollTimer = null;
+      if (nextSection.getBoundingClientRect().top > 0)
+        nextSection.scrollIntoView({
+          behavior: motion.matches ? "instant" : "smooth",
+          block: "start",
+        });
+    }, 110);
+  }
+  hero.addEventListener(
+    "wheel",
+    (event) => {
+      if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY))
+        return;
+      if (event.deltaY <= 0) {
+        clearTimeout(scrollTimer);
+        scrollTimer = null;
+        return;
+      }
+      if (nextSection.getBoundingClientRect().top > 0) finishScroll();
+    },
+    { passive: true },
+  );
+
   let start;
   hero.addEventListener(
     "touchstart",
     (event) => {
+      clearTimeout(scrollTimer);
       start = event.touches.length === 1 ? event.touches[0] : null;
     },
     { passive: true },
@@ -86,6 +125,7 @@
       const dx = start.clientX - event.changedTouches[0].clientX;
       const dy = start.clientY - event.changedTouches[0].clientY;
       start = null;
+      if (dy > 35 && dy > Math.abs(dx)) finishScroll();
       if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5)
         show(index + Math.sign(dx));
     },

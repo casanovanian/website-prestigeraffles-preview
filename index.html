@@ -125,8 +125,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     background-color: #CDAF83;
 }
 </style>
-<link rel="stylesheet" href="/website-prestigeraffles-preview/wp-content/hero/carousel.css">
-<script defer src="/website-prestigeraffles-preview/wp-content/hero/carousel.js"></script>
+<link rel="stylesheet" href="/website-prestigeraffles-preview/wp-content/hero/carousel.css?v=2">
+<script defer src="/website-prestigeraffles-preview/wp-content/hero/carousel.js?v=2"></script>
 <script>
 document.addEventListener('submit', function(event) {
   const form=event.target;
@@ -231,7 +231,9 @@ document.addEventListener('submit', function(event) {
 				<div data-elementor-type="wp-page" data-elementor-id="1717" class="elementor elementor-1717" data-elementor-post-type="page">
 				<div class="elementor-element elementor-element-aeeea60 scroll-story e-flex e-con-boxed e-con e-parent" data-id="aeeea60" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
     <div class="pr-scenes" aria-hidden="true">
-      <div class="is-current" data-duration="3500" hidden></div>
+      <div class="pr-team is-current" data-duration="5000">
+        <img src="/website-prestigeraffles-preview/wp-content/hero/team-kickoff.webp" alt="" fetchpriority="high">
+      </div>
       <div class="pr-tea" data-duration="4000">
         <picture>
           <source media="(max-width:767px)" srcset="/website-prestigeraffles-preview/wp-content/hero/tea-chapter-portrait.webp">
@@ -246,7 +248,7 @@ document.addEventListener('submit', function(event) {
       </div>
     </div>
     <div class="pr-controls" role="group" aria-label="Homepage background carousel" hidden>
-      <button type="button" data-scene aria-label="Singapore skyline" aria-current="true"></button>
+      <button type="button" data-scene aria-label="Prestige Raffles team" aria-current="true"></button>
       <button type="button" data-scene aria-label="Tea Chapter seminar"></button>
       <button type="button" data-scene aria-label="Team conversation"></button>
       <button type="button" data-scene aria-label="Awards night"></button>
@@ -260,316 +262,6 @@ document.addEventListener('submit', function(event) {
 					<div class="e-con-inner">
 		<div class="elementor-element elementor-element-fc8c503 e-con-full hero-scroll-story e-flex e-con e-child" data-id="fc8c503" data-element_type="container" data-e-type="container">
 		<div class="elementor-element elementor-element-5503b2d e-con-full e-flex e-con e-child" data-id="5503b2d" data-element_type="container" data-e-type="container">
-				<div class="elementor-element elementor-element-641db31 elementor-widget elementor-widget-html" data-id="641db31" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
-				<div class="elementor-widget-container">
-					<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const hero = document.querySelector(".hero-scroll-story");
-    const texts = document.querySelectorAll(".hero-scroll-text");
-
-    if (!hero || !texts.length) return;
-
-    let current = 0;
-    let locked = false;
-    let animating = false;
-
-    const delay = 650;
-
-    texts[0].classList.add("active");
-
-
-    function showText(index) {
-
-        if (index < 0 || index >= texts.length) {
-            return false;
-        }
-
-        if (animating) return true;
-
-        animating = true;
-
-        texts[current].classList.remove("active");
-        texts[index].classList.add("active");
-
-        current = index;
-
-        setTimeout(function () {
-            animating = false;
-        }, delay);
-
-        return true;
-    }
-
-
-    function startHero() {
-        locked = true;
-    }
-
-
-    function stopHero() {
-        locked = false;
-    }
-
-
-    /* =========================
-       DESKTOP / TRACKPAD
-    ========================= */
-
-    window.addEventListener("wheel", function (e) {
-
-        /*
-         * 不在 Hero 控制状态
-         */
-        if (!locked) {
-
-            /*
-             * 只有页面顶部向下 scroll
-             * 才开始 Hero interaction
-             */
-            if (
-                window.scrollY <= 5 &&
-                e.deltaY > 0
-            ) {
-
-                startHero();
-
-                e.preventDefault();
-
-                showText(1);
-
-            }
-
-            return;
-        }
-
-
-        /*
-         * Hero 正在控制
-         */
-        if (animating) {
-            e.preventDefault();
-            return;
-        }
-
-
-        /* 向下 */
-        if (e.deltaY > 0) {
-
-            /*
-             * 还有文字
-             */
-            if (current < texts.length - 1) {
-
-                e.preventDefault();
-
-                showText(current + 1);
-
-                return;
-            }
-
-
-            /*
-             * 已经最后一段
-             *
-             * 不 preventDefault
-             * 让这次 scroll 直接进入下一 Section
-             */
-            stopHero();
-
-            return;
-        }
-
-
-        /* 向上 */
-        if (e.deltaY < 0) {
-
-            /*
-             * 还有上一段
-             */
-            if (current > 0) {
-
-                e.preventDefault();
-
-                showText(current - 1);
-
-                return;
-            }
-
-
-            /*
-             * 第一段向上
-             * 释放正常 page scroll
-             */
-            stopHero();
-
-        }
-
-    }, {
-        passive: false
-    });
-
-
-    /* =========================
-       MOBILE
-    ========================= */
-
-    let startY = 0;
-    let startX = 0;
-
-
-    window.addEventListener("touchstart", function (e) {
-
-        startY = e.touches[0].clientY;
-        startX = e.touches[0].clientX;
-
-
-        /*
-         * 页面最顶部
-         * 开始 Hero 控制
-         */
-        if (window.scrollY <= 5) {
-            locked = true;
-        }
-
-    }, {
-        passive: true
-    });
-
-
-    window.addEventListener("touchmove", function (e) {
-
-        if (!locked) return;
-
-        /*
-         * 阻止手机正常 page scroll
-         */
-        e.preventDefault();
-
-    }, {
-        passive: false
-    });
-
-
-    window.addEventListener("touchend", function (e) {
-
-        if (!locked) return;
-
-        const endY =
-            e.changedTouches[0].clientY;
-
-        const endX =
-            e.changedTouches[0].clientX;
-
-
-        const deltaY =
-            startY - endY;
-
-        const deltaX =
-            startX - endX;
-
-
-        /*
-         * 横向 swipe 不处理
-         */
-        if (
-            Math.abs(deltaX) >
-            Math.abs(deltaY)
-        ) {
-            return;
-        }
-
-
-        /*
-         * 小幅度滑动不处理
-         */
-        if (Math.abs(deltaY) < 40) {
-            return;
-        }
-
-
-        if (animating) return;
-
-
-        /* =====================
-           Swipe Up
-        ===================== */
-
-        if (deltaY > 0) {
-
-            if (current < texts.length - 1) {
-
-                showText(current + 1);
-
-                return;
-            }
-
-
-            /*
-             * 最后一段
-             * 释放 Hero
-             */
-
-            stopHero();
-
-            /*
-             * 因为这次 touch 已经被阻止，
-             * 所以手动进入下一 Section
-             */
-
-            window.scrollBy({
-                top: window.innerHeight * 0.85,
-                behavior: "smooth"
-            });
-
-            return;
-        }
-
-
-        /* =====================
-           Swipe Down
-        ===================== */
-
-        if (deltaY < 0) {
-
-            if (current > 0) {
-
-                showText(current - 1);
-
-                return;
-            }
-
-
-            /*
-             * 第一段向上
-             * 释放 page scroll
-             */
-
-            stopHero();
-
-            window.scrollBy({
-                top: -window.innerHeight * 0.85,
-                behavior: "smooth"
-            });
-
-        }
-
-    }, {
-        passive: true
-    });
-
-
-    /*
-     * 刷新时如果不在顶部，
-     * 永远不要进入 Hero lock
-     */
-    if (window.scrollY > 5) {
-        locked = false;
-    }
-
-});
-</script>				</div>
-				</div>
 				<div class="elementor-element elementor-element-6cc8857 elementor-invisible elementor-widget elementor-widget-heading" data-id="6cc8857" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
 					<h2 class="elementor-heading-title elementor-size-default">BY YOUR SIDE,</h2>				</div>
@@ -580,7 +272,7 @@ document.addEventListener("DOMContentLoaded", function () {
 				</div>
 				</div>
 		<div class="elementor-element elementor-element-9818448 e-con-full hero-scroll-texts e-flex e-con e-child" data-id="9818448" data-element_type="container" data-e-type="container">
-				<div class="elementor-element elementor-element-30ba116 hero-scroll-text elementor-widget elementor-widget-text-editor" data-id="30ba116" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-element elementor-element-30ba116 hero-scroll-text active elementor-widget elementor-widget-text-editor" data-id="30ba116" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 									<p><span style="font-weight: 400;">At Prestige Raffles, financial advice starts with understanding you. We take the time to understand what you are building, what you want to protect, and what you want your money to achieve &#8211; today, tomorrow and for the people who matter most.</span></p>								</div>
 				</div>

@@ -1,4 +1,84 @@
-/* The original skyline stays underneath the other slides as a no-script fallback. */
+/* Keep the entire group visible above the centred introduction. */
+.elementor-1717
+  .elementor-element.scroll-story:not(
+    .elementor-motion-effects-element-type-background
+  ) {
+  background-image: none;
+  background-color: #052440;
+}
+.pr-scenes .pr-team {
+  background: #052440;
+}
+.pr-scenes .pr-team img {
+  height: auto;
+  max-width: 215vh;
+  margin-inline: auto;
+  top: 31vh;
+  transform: translateY(-60%);
+  mask-image: linear-gradient(
+    transparent,
+    black 15%,
+    black 72%,
+    transparent 97%
+  );
+}
+.pr-scenes .pr-team::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    #02152bfa,
+    #02152bc9 9%,
+    #02152b12 21%,
+    transparent 38%,
+    #04213ca6 51%,
+    #04213c 76%
+  );
+}
+.elementor-1717 .scroll-story .hero-scroll-story {
+  --gap: 18px;
+  --row-gap: 18px;
+  --padding-top: 0px;
+  --padding-bottom: 0px;
+}
+.elementor-1717 .scroll-story > .e-con-inner {
+  justify-content: flex-start;
+  padding-block: min(49vh, calc(31vh + 10vw)) 85px;
+}
+.elementor-1717 .scroll-story .elementor-element .elementor-heading-title {
+  font-size: clamp(35px, min(5.5vw, 8.2vh), 80px);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.elementor-1717 .scroll-story .hero-scroll-texts {
+  --width: min(86%, 1010px);
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.elementor-1717 .scroll-story .hero-scroll-texts .hero-scroll-text {
+  position: relative;
+  grid-area: 1/1;
+  font-size: clamp(16px, 1.3vw, 20px);
+  text-shadow: 0 1px 9px #00152e;
+}
+@media (max-width: 767px) {
+  .pr-scenes .pr-team img {
+    top: 29vh;
+  }
+  .elementor-1717 .scroll-story > .e-con-inner {
+    padding-block: calc(33vh + 12vw) 70px;
+  }
+  .elementor-1717 .scroll-story .elementor-element .elementor-heading-title {
+    font-size: clamp(28px, 8.7vw, 40px);
+  }
+  .elementor-1717 .scroll-story .hero-scroll-texts {
+    --width: 94%;
+  }
+  .elementor-1717 .scroll-story .hero-scroll-texts .hero-scroll-text {
+    font-size: clamp(15px, 4.1vw, 17px);
+  }
+}
+
 .scroll-story {
   isolation: isolate;
 }
@@ -34,7 +114,7 @@
   object-fit: cover;
   object-position: var(--focus);
 }
-.pr-scenes > div::after {
+.pr-scenes > div:not(.pr-team)::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -152,11 +232,6 @@
 @media (max-width: 767px) and (max-height: 735px) {
   .elementor-1717 .scroll-story.elementor-element-aeeea60 {
     --min-height: max(100vh, 716px);
-  }
-}
-@media (max-width: 355px) {
-  .elementor-1717 .scroll-story.elementor-element-aeeea60 {
-    --min-height: max(100vh, 830px);
   }
 }
 @media (min-width: 768px) and (max-height: 710px) {
